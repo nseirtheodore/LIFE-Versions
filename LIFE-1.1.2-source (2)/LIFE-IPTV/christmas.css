@@ -52,3 +52,69 @@ body.life-christmas .page.active{animation:winterPageIn .32s ease-out}
 @keyframes lifePulse{to{opacity:.25;transform:scale(.7)}}
 @media(max-width:900px){.saver-clock{font-size:86px}.saver-message{font-size:22px}.winter-setting{gap:12px}}
 @media(prefers-reduced-motion:reduce){.life-flake,.saver-glow{animation:none!important}body.life-christmas .page.active{animation:none}}
+
+/* X-Stream 2.2 — bright, welcoming Christmas finish */
+:root{--winter-red:#bd3039;--winter-green:#176b45;--winter-cream:#fffaf2;--winter-ink:#193b2d;--winter-line:rgba(27,78,53,.14)}
+body.life-christmas{background:radial-gradient(ellipse at 10% 0%,rgba(255,222,219,.88),transparent 38%),radial-gradient(ellipse at 88% 8%,rgba(210,241,220,.88),transparent 40%),linear-gradient(135deg,#fffaf2 0%,#f3f8f0 52%,#fff5f0 100%)!important;color:var(--winter-ink)}
+body.life-christmas .topbar{background:rgba(255,251,245,.82)!important;border-bottom:1px solid rgba(35,83,57,.12);backdrop-filter:blur(28px) saturate(145%);box-shadow:0 5px 24px rgba(39,74,52,.07)}
+body.life-christmas .brand-name{color:#1c4834}
+body.life-christmas .brand-mark{background:linear-gradient(145deg,#c8323b 0%,#1c7049 100%);color:#fff;box-shadow:0 5px 18px rgba(164,44,52,.2)}
+body.life-christmas .nav-item{color:#53675c}
+body.life-christmas .nav-item.active{color:#fff;background:linear-gradient(110deg,#c83b42,#1b7049);border:1px solid rgba(255,255,255,.5);box-shadow:0 5px 16px rgba(31,91,58,.18)}
+body.life-christmas .clock{color:#2b4a39}
+body.life-christmas .icon-btn,body.life-christmas .text-btn{background:rgba(255,255,255,.72);border:1px solid rgba(35,83,57,.14);color:#234a36}
+body.life-christmas .hero{background:#e8f1e8;border:1px solid rgba(255,255,255,.88);box-shadow:0 18px 48px rgba(39,74,52,.15);border-radius:22px}
+body.life-christmas .hero-photo{position:absolute;inset:0;background-image:url('https://raw.githubusercontent.com/nseirtheodore/LIFE-Versions/main/Untitled%20design.jpg')!important;background-size:cover!important;background-position:center center!important}
+body.life-christmas .hero-photo:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,26,17,.88) 0%,rgba(10,26,17,.78) 14%,rgba(10,26,17,.62) 29%,rgba(10,26,17,.42) 44%,rgba(10,26,17,.22) 60%,rgba(10,26,17,.08) 77%,rgba(10,26,17,0) 100%)!important}
+body.life-christmas .hero-photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(10,24,16,.22) 0%,transparent 28%,rgba(255,255,255,.05) 100%)!important}
+body.life-christmas .hero-copy{width:min(70%,900px);background:transparent!important;padding-left:6%;position:relative;z-index:1}
+body.life-christmas .hero .eyebrow{color:#f9d9d5}
+body.life-christmas .hero h1{color:#fff;text-shadow:0 3px 26px rgba(0,0,0,.34)}
+body.life-christmas .hero p{color:rgba(255,255,255,.94);text-shadow:0 2px 14px rgba(0,0,0,.25)}
+body.life-christmas .hero .live-dot{background:#ed5b5d;box-shadow:0 0 14px rgba(237,91,93,.75)}
+body.life-christmas .primary-btn{background:linear-gradient(110deg,#c8323b,#b92735);color:#fff;border:1px solid rgba(255,255,255,.65);box-shadow:0 7px 20px rgba(177,39,50,.22)}
+body.life-christmas .secondary-btn{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.9);color:#1e593b;box-shadow:0 5px 18px rgba(0,0,0,.1)}
+body.life-christmas .hero-caption{background:rgba(255,251,245,.9);color:#24533a;border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(18px);border-radius:12px}
+body.life-christmas .section-heading .eyebrow{color:#9b4447}
+body.life-christmas .section-heading h2,body.life-christmas .browse-head h1{color:#1d4935}
+body.life-christmas .browse-head p{color:#607468}
+body.life-christmas .channel-card,body.life-christmas .category-tile,body.life-christmas .country-pill,body.life-christmas .empty-state{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(245,250,245,.86));border:1px solid rgba(33,92,58,.13);color:#214a36;box-shadow:0 7px 22px rgba(35,76,51,.08),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(18px) saturate(135%)}
+body.life-christmas .channel-card:hover,body.life-christmas .channel-card:focus,body.life-christmas .category-tile:hover,body.life-christmas .category-tile:focus{border-color:rgba(188,48,57,.5);background:#fff;box-shadow:0 12px 28px rgba(35,76,51,.13)}
+body.life-christmas .channel-name,body.life-christmas .fallback-logo{color:#214a36}
+body.life-christmas .fav-star{background:rgba(255,255,255,.94);color:#b92f3a;border:1px solid rgba(188,48,57,.15)}
+body.life-christmas input,body.life-christmas select{background:rgba(255,255,255,.92);border-color:rgba(33,92,58,.2);color:#1c4934;box-shadow:0 4px 14px rgba(35,76,51,.05)}
+body.life-christmas input::placeholder{color:#718278}
+body.life-christmas .chip{background:rgba(255,255,255,.82);border:1px solid rgba(33,92,58,.15);color:#315a43}
+body.life-christmas .chip.active{background:#c93640;color:#fff;border-color:#c93640}
+body.life-christmas .overlay{background:rgba(28,53,39,.38);backdrop-filter:blur(24px)}
+body.life-christmas .overlay-card{background:rgba(255,252,247,.96);border:1px solid rgba(255,255,255,.9);color:#1e4935;box-shadow:0 24px 70px rgba(20,53,34,.22);backdrop-filter:blur(28px)}
+body.life-christmas .overlay-card .eyebrow,body.life-christmas .overlay-card h2{color:#1e4935}
+body.life-christmas .setting-row{border-color:rgba(33,92,58,.13)}
+body.life-christmas .setting-row small,body.life-christmas .fine-print{color:#66796d}
+body.life-christmas .setting-value{color:#286345}
+body.life-christmas .close-btn{background:#edf5ee;color:#22543a;border:1px solid rgba(33,92,58,.15)}
+body.life-christmas .winter-settings-title{color:#1e4935}
+body.life-christmas .winter-settings-intro,body.life-christmas .winter-setting small{color:#65796c}
+body.life-christmas .winter-setting{border-color:rgba(33,92,58,.13)}
+body.life-christmas .winter-setting button{background:#eef5ef;color:#22543a;border:1px solid rgba(33,92,58,.18)}
+body.life-christmas .winter-setting button[aria-pressed=true]{background:linear-gradient(110deg,#c8323b,#1b7049);color:#fff;border-color:transparent}
+body.life-christmas .toast{background:#1c7049;color:#fff;box-shadow:0 8px 24px rgba(20,53,34,.18)}
+body.life-christmas button:focus,body.life-christmas input:focus,body.life-christmas select:focus,body.life-christmas [tabindex="0"]:focus{outline:3px solid #b9323c;outline-offset:4px}
+#lifeSnow{z-index:18}
+.life-flake{background:rgba(255,255,255,.95);box-shadow:0 1px 5px rgba(43,72,55,.25),0 0 9px rgba(255,255,255,.8)}
+.life-screensaver{background:linear-gradient(135deg,rgba(10,29,19,.16),rgba(102,31,39,.14)),url('https://raw.githubusercontent.com/nseirtheodore/LIFE-Versions/main/Untitled%20design%20(1).jpg') center/cover no-repeat!important;color:#fff}
+.saver-content{padding:34px 52px;border-radius:28px;background:rgba(12,31,21,.2);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(9px);text-shadow:0 3px 22px rgba(0,0,0,.5)}
+.saver-brand{font-size:30px;letter-spacing:10px}
+.saver-season{color:#fff1d8}
+.saver-clock{font-weight:300;text-shadow:0 4px 28px rgba(0,0,0,.36)}
+.saver-date,.saver-hint{color:rgba(255,255,255,.92)}
+.saver-message{font-weight:500}
+.winter-loading{background:linear-gradient(120deg,#c8323b 0%,#f4e8d9 48%,#1b7049 100%);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.xstream-music-dock{position:fixed;right:22px;bottom:22px;z-index:1002;width:220px;padding:9px;border-radius:17px;background:rgba(255,252,246,.94);border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 36px rgba(20,53,34,.22);backdrop-filter:blur(22px);display:none}
+.xstream-music-dock.visible{display:block}
+.music-dock-label{height:28px;display:flex;align-items:center;gap:8px;padding:0 5px 7px;color:#24543a;font-size:12px;font-weight:700;letter-spacing:.3px}
+.music-live-dot{width:7px;height:7px;border-radius:50%;background:#c8323b;box-shadow:0 0 0 3px rgba(200,50,59,.12)}
+.music-frame-wrap{width:200px;height:200px;overflow:hidden;border-radius:10px;background:#e8eee8}
+.music-frame-wrap iframe{width:200px;height:200px;border:0;display:block}
+@media(max-width:900px){.xstream-music-dock{right:12px;bottom:12px;width:210px}.music-frame-wrap,.music-frame-wrap iframe{width:190px;height:190px}}
+@media(prefers-reduced-motion:reduce){.life-flake,.saver-glow{animation:none!important}body.life-christmas .page.active{animation:none}}
