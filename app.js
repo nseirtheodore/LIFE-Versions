@@ -7,10 +7,10 @@ function readStoredArray(key){try{const value=JSON.parse(localStorage.getItem(ke
 let favorites=new Set(readStoredArray('xstream-favorites'));
 let recents=readStoredArray('xstream-recents');
 const PAGE_SIZE=60;
-const SEASON_END=new Date('2027-01-07T23:59:59');
+const SEASON_END=new Date('2027-01-07T00:00:00');
 const SEASON_KEY='xstream-seasonal-enabled';
 function seasonalEnabled(){if(Date.now()>SEASON_END.getTime()){localStorage.setItem(SEASON_KEY,'off');return false;}return localStorage.getItem(SEASON_KEY)!=='off';}
-function applySeasonal(){document.body.classList.toggle('seasonal-on',seasonalEnabled());const toggle=$('seasonalToggle');if(toggle)toggle.checked=seasonalEnabled();}
+function applySeasonal(){document.body.classList.toggle('seasonal-on',seasonalEnabled());const toggle=$('seasonalToggle');if(toggle){toggle.checked=seasonalEnabled();const label=toggle.parentElement.querySelector('.switch-label');if(label)label.textContent=toggle.checked?'On':'Off';}}
 function setSeasonal(on){localStorage.setItem(SEASON_KEY,on?'on':'off');applySeasonal();}
 const categories=[['Sports','sports'],['Movies','movies'],['News','news'],['Music','music'],['Kids','kids'],['Documentary','documentary'],['Entertainment','entertainment'],['Business','business'],['Education','education'],['Lifestyle','lifestyle'],['Culture','culture'],['Other','other']];
 function parseM3U(text){const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/);const out=[];let meta=null;for(const line0 of lines){const line=line0.trim();if(line.startsWith('#EXTINF')){const attrs={};for(const m of line.matchAll(/([\w-]+)="([^"]*)"/g))attrs[m[1]]=m[2];const name=line.slice(line.lastIndexOf(',')+1).trim()||attrs['tvg-name']||'Unknown channel';meta={name,logo:attrs['tvg-logo']||'',group:attrs['group-title']||'Other',country:attrs['tvg-country']||'',language:attrs['tvg-language']||'',id:attrs['tvg-id']||''};}else if(line&&!line.startsWith('#')&&meta){out.push({...meta,url:line,key:meta.id+'|'+meta.name+'|'+line});meta=null;}}return out;}
