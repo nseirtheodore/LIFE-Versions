@@ -27,8 +27,15 @@ jobs:
           test -f "$SOURCE/config.xml"
           test -f "$SOURCE/index.html"
           test -f "$SOURCE/app.js"
-          mkdir -p dist
+          mkdir -p "$SOURCE/assets" dist
+          curl -fL --retry 3 "https://raw.githubusercontent.com/nseirtheodore/LIFE-Versions/main/Untitled%20design.jpg" -o "$SOURCE/assets/xstream-home.jpg"
+          curl -fL --retry 3 "https://raw.githubusercontent.com/nseirtheodore/LIFE-Versions/main/Untitled%20design%20(1).jpg" -o "$SOURCE/assets/xstream-screensaver.jpg"
+          test -s "$SOURCE/assets/xstream-home.jpg"
+          test -s "$SOURCE/assets/xstream-screensaver.jpg"
           cd "$SOURCE"
+          node --check app.js
+          node --check christmas.js
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('config.xml')"
           zip -r "$GITHUB_WORKSPACE/dist/X-Stream-2.2-Christmas-UNSIGNED.wgt" . -x '*/.DS_Store'
           cd "$GITHUB_WORKSPACE"
           unzip -l dist/X-Stream-2.2-Christmas-UNSIGNED.wgt
