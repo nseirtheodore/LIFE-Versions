@@ -64,7 +64,7 @@ body.life-christmas .nav-item.active{color:#fff;background:linear-gradient(110de
 body.life-christmas .clock{color:#2b4a39}
 body.life-christmas .icon-btn,body.life-christmas .text-btn{background:rgba(255,255,255,.72);border:1px solid rgba(35,83,57,.14);color:#234a36}
 body.life-christmas .hero{background:#e8f1e8;border:1px solid rgba(255,255,255,.88);box-shadow:0 18px 48px rgba(39,74,52,.15);border-radius:22px}
-body.life-christmas .hero-photo{position:absolute;inset:0;background-image:url('https://raw.githubusercontent.com/nseirtheodore/LIFE-Versions/main/Untitled%20design.jpg')!important;background-size:cover!important;background-position:center center!important}
+body.life-christmas .hero-photo{position:absolute;inset:0;background-image:url('assets/xstream-home.jpg')!important;background-size:cover!important;background-position:center center!important}
 body.life-christmas .hero-photo:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,26,17,.88) 0%,rgba(10,26,17,.78) 14%,rgba(10,26,17,.62) 29%,rgba(10,26,17,.42) 44%,rgba(10,26,17,.22) 60%,rgba(10,26,17,.08) 77%,rgba(10,26,17,0) 100%)!important}
 body.life-christmas .hero-photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(10,24,16,.22) 0%,transparent 28%,rgba(255,255,255,.05) 100%)!important}
 body.life-christmas .hero-copy{width:min(70%,900px);background:transparent!important;padding-left:6%;position:relative;z-index:1}
@@ -102,7 +102,7 @@ body.life-christmas .toast{background:#1c7049;color:#fff;box-shadow:0 8px 24px r
 body.life-christmas button:focus,body.life-christmas input:focus,body.life-christmas select:focus,body.life-christmas [tabindex="0"]:focus{outline:3px solid #b9323c;outline-offset:4px}
 #lifeSnow{z-index:18}
 .life-flake{background:rgba(255,255,255,.95);box-shadow:0 1px 5px rgba(43,72,55,.25),0 0 9px rgba(255,255,255,.8)}
-.life-screensaver{background:linear-gradient(135deg,rgba(10,29,19,.16),rgba(102,31,39,.14)),url('https://raw.githubusercontent.com/nseirtheodore/LIFE-Versions/main/Untitled%20design%20(1).jpg') center/cover no-repeat!important;color:#fff}
+.life-screensaver{background:linear-gradient(135deg,rgba(10,29,19,.16),rgba(102,31,39,.14)),url('assets/xstream-screensaver.jpg') center/cover no-repeat!important;color:#fff}
 .saver-content{padding:34px 52px;border-radius:28px;background:rgba(12,31,21,.2);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(9px);text-shadow:0 3px 22px rgba(0,0,0,.5)}
 .saver-brand{font-size:30px;letter-spacing:10px}
 .saver-season{color:#fff1d8}
