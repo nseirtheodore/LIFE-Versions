@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#102016">
-<meta name="description" content="LIFE brings live television from around the world into one easy-to-use TV guide.">
-<title>LIFE</title>
+<meta name="description" content="X-Stream brings live television from around the world into one easy-to-use TV guide.">
+<title>X-Stream</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="app">
   <header class="topbar">
-    <button class="brand" data-page="home" aria-label="LIFE home"><span class="brand-mark">L</span><span class="brand-name">LIFE</span></button>
+    <button class="brand" data-page="home" aria-label="X-Stream home"><span class="brand-mark">X</span><span class="brand-name">X-Stream</span></button>
     <nav id="mainNav" aria-label="Main navigation">
       <button class="nav-item active" data-page="home">Home</button>
       <button class="nav-item" data-page="live">Live TV</button>
@@ -29,8 +29,8 @@
       <div class="hero-photo" aria-hidden="true"></div>
       <div class="hero-copy">
         <div class="eyebrow"><span class="live-dot"></span> THE SEASON, LIVE.</div>
-        <h1>A little<br>Christmas magic.</h1>
-        <p>Your world of live TV, wrapped in a little winter wonder.</p>
+        <h1>A little more Christmas.</h1>
+        <p>Your favourite channels, live from around the world. Make yourself at home.</p>
         <div class="hero-actions"><button id="heroBrowse" class="primary-btn">Browse live TV</button><button id="heroContinue" class="secondary-btn">Continue watching</button></div>
       </div>
       <div class="hero-caption"><span>LIVE TV</span><span id="channelCount">Loading channels…</span></div>
@@ -78,15 +78,15 @@
   <video id="video" playsinline></video>
   <div id="playerShade" class="player-shade">
     <div class="player-top"><button id="playerBack" class="round-btn" aria-label="Back">Back</button><div><div class="eyebrow">NOW PLAYING</div><h2 id="playerTitle">Channel</h2><span id="playerMeta"></span></div></div>
-    <div class="player-bottom"><div class="player-status"><span class="live-dot"></span> LIVE</div><div class="player-controls"><button id="playPause" class="round-btn" aria-label="Pause or play">Pause</button><button id="playerFav" class="round-btn" aria-label="Add to My List">☆ Save</button><button id="nextChannel" class="round-btn" aria-label="Next channel">Next</button><button id="playerFullscreen" class="round-btn fullscreen-btn" aria-label="Enter fullscreen">Fullscreen</button></div><div id="playerMessage">Press Back to return to LIFE</div></div>
+    <div class="player-bottom"><div class="player-status"><span class="live-dot"></span> LIVE</div><div class="player-controls"><button id="playPause" class="round-btn" aria-label="Pause or play">Pause</button><button id="playerFav" class="round-btn" aria-label="Add to My List">☆ Save</button><button id="nextChannel" class="round-btn" aria-label="Next channel">Next</button><button id="playerFullscreen" class="round-btn fullscreen-btn" aria-label="Enter fullscreen">Fullscreen</button></div><div id="playerMessage">Press Back to return to X-Stream</div></div>
   </div>
 </div>
 
-<div id="searchOverlay" class="overlay hidden"><div class="overlay-card"><button class="close-btn" data-close="searchOverlay">Close</button><span class="eyebrow">FIND A CHANNEL</span><h2>Search LIFE</h2><input id="globalSearch" type="search" placeholder="Channel, country or category"><div id="searchResults" class="search-results"></div></div></div>
-<div id="settingsOverlay" class="overlay hidden"><div class="overlay-card settings-card"><button class="close-btn" data-close="settingsOverlay">Close</button><span class="eyebrow">LIFE</span><h2>Settings</h2><div class="setting-row"><div><b>Channel source</b><small>Public channel directory from iptv-org</small></div><span class="setting-value">Connected source</span></div><div class="setting-row"><div><b>Refresh channel list</b><small>Get the latest available channel list</small></div><button id="refreshBtn" class="secondary-btn">Refresh</button></div><div class="setting-row"><div><b>About LIFE</b><small>Version 2.1 · Christmas Edition · Made for television</small></div></div><p class="fine-print">LIFE is a channel directory and player. Streams are supplied by their respective broadcasters. Availability and playback vary by channel and region. Only watch content you are authorized to access.</p></div></div>
+<div id="searchOverlay" class="overlay hidden"><div class="overlay-card"><button class="close-btn" data-close="searchOverlay">Close</button><span class="eyebrow">FIND A CHANNEL</span><h2>Search X-Stream</h2><input id="globalSearch" type="search" placeholder="Channel, country or category"><div id="searchResults" class="search-results"></div></div></div>
+<div id="settingsOverlay" class="overlay hidden"><div class="overlay-card settings-card"><button class="close-btn" data-close="settingsOverlay">Close</button><span class="eyebrow">X-STREAM</span><h2>Settings</h2><div class="setting-row"><div><b>Channel source</b><small>Public channel directory from iptv-org</small></div><span class="setting-value">Connected source</span></div><div class="setting-row"><div><b>Refresh channel list</b><small>Get the latest available channel list</small></div><button id="refreshBtn" class="secondary-btn">Refresh</button></div><div class="setting-row"><div><b>About X-Stream</b><small>Version 2.2 · Christmas Edition · Made for television</small></div></div><p class="fine-print">X-Stream is a channel directory and player. Streams are supplied by their respective broadcasters. Availability and playback vary by channel and region. Only watch content you are authorized to access.</p></div></div>
 <div id="toast" class="toast" role="status"></div>
 <div id="lifeSnow" aria-hidden="true"></div>
-<div id="lifeScreensaver" class="life-screensaver" aria-hidden="true"><div class="saver-glow"></div><div class="saver-content"><div class="saver-brand">LIFE</div><div class="saver-season">A LITTLE WINTER MAGIC</div><div class="saver-clock" id="saverClock">--:--</div><div class="saver-date" id="saverDate"></div><div class="saver-message">Season’s greetings</div><div class="saver-hint">Press any button to return</div></div></div>
+<div id="lifeScreensaver" class="life-screensaver" aria-hidden="true"><div class="saver-glow"></div><div class="saver-content"><div class="saver-brand">X-STREAM</div><div class="saver-season">MERRY CHRISTMAS</div><div class="saver-clock" id="saverClock">--:--</div><div class="saver-date" id="saverDate"></div><div class="saver-message">Make yourself at home.</div><div class="saver-hint">Press any button to return</div></div></div>
 <script src="app.js"></script>
 <script src="christmas.js"></script>
 </body>
