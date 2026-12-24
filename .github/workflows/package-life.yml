@@ -1,5 +1,5 @@
 name: Package X-Stream 2.2 Christmas Edition
-# Rebuild after final Christmas audio fix.
+# Rebuild X-Stream after the final settings independence fix.
 
 on:
   push:
