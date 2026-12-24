@@ -1,3 +1,4 @@
+/* X-Stream 2.2 Christmas Edition — separate app identity. */
 (() => {
 'use strict';
 const PLAYLIST_URL='https://iptv-org.github.io/iptv/index.m3u';
