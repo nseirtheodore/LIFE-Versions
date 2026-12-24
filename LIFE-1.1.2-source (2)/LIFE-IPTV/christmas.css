@@ -1,40 +1,54 @@
-/* LIFE 2.1 — Christmas Edition: restrained winter styling */
-:root{--winter-glass:rgba(255,255,255,.075);--winter-line:rgba(255,255,255,.13)}
-body.life-christmas{background:#09131d}
-body.life-christmas .topbar{background:rgba(8,18,29,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
-body.life-christmas .brand-mark{border-color:#d8e8f5;box-shadow:0 0 18px rgba(170,210,245,.12)}
-body.life-christmas .nav-item.active{background:rgba(214,232,248,.14);border:1px solid rgba(220,238,255,.16)}
-body.life-christmas .hero{background:#102536;box-shadow:0 18px 55px rgba(0,0,0,.25)}
-body.life-christmas .hero-photo{background-image:linear-gradient(90deg,rgba(4,15,26,.25),rgba(4,15,26,.04)),url('https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=2200&q=85');background-position:center 54%}
-body.life-christmas .hero-copy{background:linear-gradient(90deg,rgba(6,18,30,.91),rgba(6,18,30,.74) 72%,rgba(6,18,30,0))}
-body.life-christmas .hero .eyebrow{color:#c9dce9}
-body.life-christmas .hero h1{ text-shadow:0 3px 25px rgba(0,0,0,.22)}
-body.life-christmas .primary-btn{background:#e6eef4;color:#142331}
-body.life-christmas .secondary-btn,body.life-christmas .channel-card,body.life-christmas .category-tile,body.life-christmas .country-pill{background:var(--winter-glass);border-color:var(--winter-line);backdrop-filter:blur(12px)}
-body.life-christmas .channel-card{box-shadow:0 8px 26px rgba(0,0,0,.12)}
-body.life-christmas .section-heading .eyebrow{color:#b8cedd}
+/* LIFE 2.1 — Christmas Edition: warm red/evergreen with restrained frosted glass. */
+:root{--winter-red:#bd343b;--winter-green:#1d704b;--winter-glass:rgba(255,255,255,.075);--winter-line:rgba(255,255,255,.14)}
+body.life-christmas{background:radial-gradient(ellipse at 12% 0%,rgba(151,36,43,.2),transparent 35%),radial-gradient(ellipse at 88% 8%,rgba(22,105,66,.2),transparent 38%),#09130f}
+body.life-christmas .topbar{background:rgba(7,19,13,.84);backdrop-filter:blur(24px) saturate(135%);border-bottom:1px solid rgba(255,255,255,.09)}
+body.life-christmas .brand-mark{background:linear-gradient(145deg,#d64a4e,#176b45);color:#fff;box-shadow:0 5px 22px rgba(160,35,43,.22)}
+body.life-christmas .nav-item.active{background:linear-gradient(110deg,rgba(177,43,51,.3),rgba(24,112,71,.3));border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px rgba(0,0,0,.12)}
+body.life-christmas .hero{background:#10251a;border:1px solid rgba(255,255,255,.16);box-shadow:0 22px 65px rgba(0,0,0,.34)}
+body.life-christmas .hero-photo{background-position:center 48%;background-size:cover}
+body.life-christmas .hero-photo:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 35%),linear-gradient(0deg,rgba(240,248,242,.10),transparent 28%);opacity:.85}
+body.life-christmas .hero-copy{background:linear-gradient(90deg,rgba(5,19,11,.91),rgba(5,19,11,.72) 72%,transparent)}
+body.life-christmas .hero .eyebrow{color:#f1c6c4}
+body.life-christmas .hero .live-dot{background:#d84b50;box-shadow:0 0 12px rgba(216,75,80,.7)}
+body.life-christmas .hero h1{text-shadow:0 3px 25px rgba(0,0,0,.35)}
+body.life-christmas .primary-btn{background:linear-gradient(110deg,#d84b50,#26764e);color:#fff;border:1px solid rgba(255,255,255,.2)}
+body.life-christmas .secondary-btn,body.life-christmas .channel-card,body.life-christmas .category-tile,body.life-christmas .country-pill{background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(15px) saturate(125%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 28px rgba(0,0,0,.14)}
+body.life-christmas .channel-card:hover,body.life-christmas .channel-card:focus,body.life-christmas .category-tile:hover,body.life-christmas .category-tile:focus{border-color:rgba(210,91,94,.65)}
+body.life-christmas .section-heading .eyebrow{color:#d5b7b5}
+body.life-christmas .section-heading h2{color:#f7f3ef}
+body.life-christmas .browse-head h1{color:#fff}
+body.life-christmas input,body.life-christmas select{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.15);backdrop-filter:blur(12px)}
+body.life-christmas .overlay{background:rgba(3,10,7,.78);backdrop-filter:blur(20px)}
+body.life-christmas .overlay-card,body.life-christmas .player-bottom{background:rgba(12,27,19,.86);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(24px) saturate(130%)}
+body.life-christmas .setting-row{border-color:rgba(255,255,255,.12)}
+body.life-christmas .toast{background:rgba(25,91,59,.94);color:#fff;backdrop-filter:blur(18px)}
+body.life-christmas button:focus,body.life-christmas input:focus,body.life-christmas select:focus,body.life-christmas [tabindex="0"]:focus{outline:3px solid #e2b5a9;outline-offset:4px}
 #lifeSnow{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;display:none}
 body.life-snow #lifeSnow{display:block}
-.life-flake{position:absolute;top:-24px;width:5px;height:5px;border-radius:50%;background:rgba(240,248,255,.72);box-shadow:0 0 8px rgba(230,244,255,.45);animation:lifeSnowfall linear infinite}
-@keyframes lifeSnowfall{to{transform:translate3d(var(--drift),110vh,0);opacity:.1}}
+.life-flake{position:absolute;top:-24px;border-radius:50%;background:rgba(250,253,255,.82);box-shadow:0 0 8px rgba(235,246,255,.52);animation:lifeSnowfall linear infinite}
+@keyframes lifeSnowfall{to{transform:translate3d(var(--drift),110vh,0);opacity:.08}}
 body.life-christmas .page.active{animation:winterPageIn .32s ease-out}
-@keyframes winterPageIn{from{opacity:.82;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.life-screensaver{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(53,94,121,.55),transparent 48%),linear-gradient(145deg,#071421,#102b3b 55%,#081521);color:#f5f8fb}
+@keyframes winterPageIn{from{opacity:.86;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.life-screensaver{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,rgba(7,22,14,.92),rgba(80,20,26,.9)),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2200&q=85') center/cover;color:#f8f7f2}
 .life-screensaver.visible{display:flex}
 .saver-glow{position:absolute;width:58vw;height:58vw;border-radius:50%;background:rgba(186,218,240,.07);filter:blur(75px);animation:saverPulse 8s ease-in-out infinite alternate}
 @keyframes saverPulse{to{transform:scale(1.14);opacity:.55}}
 .saver-content{position:relative;text-align:center;display:flex;align-items:center;flex-direction:column}
 .saver-brand{font-size:24px;letter-spacing:12px;font-weight:700;margin-bottom:45px}
-.saver-season{font-size:14px;letter-spacing:5px;color:#c6d9e7}
+.saver-season{font-size:14px;letter-spacing:5px;color:#efc5c1}
 .saver-clock{font-size:clamp(76px,12vw,160px);font-weight:300;letter-spacing:-5px;margin:14px 0 0;font-variant-numeric:tabular-nums}
 .saver-date{font-size:21px;color:#d4e0e9}
 .saver-message{font-size:28px;font-weight:300;margin-top:50px}
-.saver-hint{font-size:14px;color:#aebfcb;margin-top:55px;letter-spacing:1px}
-.winter-setting{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1)}
-.winter-setting small{display:block;color:#aaa;font-size:14px;margin-top:5px}
-.winter-setting button,.winter-setting select{background:#303b45;border:1px solid #596673;border-radius:8px;padding:12px 16px}
-.winter-setting button[aria-pressed="true"]{background:#dce9f1;color:#12202c}
-.winter-settings-title{margin:28px 0 8px;font-size:17px;color:#d5e5ef}
-body.life-christmas .toast{background:rgba(20,39,54,.96);backdrop-filter:blur(16px)}
-@media(max-width:900px){.saver-clock{font-size:86px}.saver-message{font-size:22px}}
+.saver-hint{font-size:14px;color:#d0d9d2;margin-top:55px;letter-spacing:1px}
+.winter-setting{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.winter-setting small{display:block;color:#c0c8c1;font-size:14px;margin-top:5px;line-height:1.4}
+.winter-setting button,.winter-setting select{min-width:82px;background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 16px;font-size:15px}
+.winter-setting button[aria-pressed="true"]{background:linear-gradient(110deg,#bd343b,#1d704b);color:#fff;border-color:rgba(255,255,255,.2)}
+.winter-settings-title{margin:28px 0 8px;font-size:21px;color:#fff}
+.winter-settings-intro{margin:0 0 8px;color:#c5cec7;font-size:15px;line-height:1.5}
+.winter-loading{position:fixed;inset:0;z-index:999;background:linear-gradient(135deg,#10291b,#641e25);display:flex;align-items:center;justify-content:center;gap:18px;color:#f8f7f2;font-size:22px;letter-spacing:7px;opacity:1;transition:opacity .45s}
+.winter-loading i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff;animation:lifePulse 1s infinite alternate}
+.winter-loading.finished{opacity:0;pointer-events:none}
+@keyframes lifePulse{to{opacity:.25;transform:scale(.7)}}
+@media(max-width:900px){.saver-clock{font-size:86px}.saver-message{font-size:22px}.winter-setting{gap:12px}}
 @media(prefers-reduced-motion:reduce){.life-flake,.saver-glow{animation:none!important}body.life-christmas .page.active{animation:none}}
