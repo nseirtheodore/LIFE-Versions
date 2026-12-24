@@ -1,0 +1,31 @@
+name: Build X-Stream WGT
+on:
+  push:
+    branches:
+      - x-stream-redesign
+    paths:
+      - '.github/workflows/build-wgt.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out X-Stream
+        uses: actions/checkout@v4
+      - name: Prepare Tizen package
+        run: |
+          mkdir package
+          cp index.html app.js styles.css config.xml package/
+          if [ -f icon.png ]; then cp icon.png package/; fi
+          cd package
+          zip -r ../X-Stream-2.0.0-UNSIGNED.wgt .
+      - name: Upload WGT
+        uses: actions/upload-artifact@v4
+        with:
+          name: X-Stream-2.0.0-UNSIGNED
+          path: X-Stream-2.0.0-UNSIGNED.wgt
+          if-no-files-found: error
+          retention-days: 7
