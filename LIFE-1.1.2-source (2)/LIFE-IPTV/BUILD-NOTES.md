@@ -1,0 +1,1 @@
+# LIFE 2.1 — Christmas Edition\n\nThe GitHub Actions workflow packages this folder as an unsigned `.wgt` archive for download. A Samsung-TV-installable package must be signed with the owner's Tizen author certificate and the appropriate Samsung distributor certificate. The private signing keys must remain on the owner's computer and are not stored in this repository.\n
