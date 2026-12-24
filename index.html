@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b0d0e">
+<meta name="description" content="X-Stream brings live television from around the world into one easy-to-use TV guide.">
+<title>X-Stream</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button class="brand" data-page="home" aria-label="X-Stream home"><span class="brand-mark">L</span><span class="brand-name">X-Stream</span></button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="home">Home</button>
+      <button class="nav-item" data-page="live">Live TV</button>
+      <button class="nav-item" data-page="sports">Sports</button>
+      <button class="nav-item" data-page="movies">Movies</button>
+      <button class="nav-item" data-page="news">News</button>
+      <button class="nav-item" data-page="music">Music</button>
+      <button class="nav-item" data-page="favorites">My List</button>
+    </nav>
+    <div class="top-actions"><span id="clock" class="clock"></span><button id="searchOpen" class="icon-btn" aria-label="Search">Search</button><button id="settingsOpen" class="icon-btn" aria-label="Settings">Settings</button></div>
+  </header>
+
+  <main id="homePage" class="page active">
+    <section class="hero" id="hero">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR WORLD OF ENTERTAINMENT</div>
+        <h1>Your world.<br>One stream.</h1>
+        <p>Find a channel, settle in, and enjoy the show.</p>
+        <div class="hero-actions"><button id="heroBrowse" class="primary-btn">Browse live TV</button><button id="heroContinue" class="secondary-btn">Continue watching</button></div>
+      </div>
+      <div class="hero-caption"><span>LIVE TV</span><span id="channelCount">Loading channels…</span></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Recently watched</h2></div></div>
+      <div class="channel-row" id="recentRow"></div>
+    </section>
+    <section class="content-section">
+      <div class="section-heading"><div><span class="eyebrow">FIND YOUR KIND OF TV</span><h2>Browse categories</h2></div></div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+    <section class="content-section">
+      <div class="section-heading"><div><span class="eyebrow">TAKE A LOOK AROUND</span><h2>Browse by country</h2></div><button class="text-btn" data-page="live">All countries</button></div>
+      <div class="country-row" id="countryRow"></div>
+    </section>
+    <section class="content-section">
+      <div class="section-heading"><div><span class="eyebrow">ON AIR</span><h2>Channels to explore</h2></div><button class="text-btn" data-page="live">See all channels</button></div>
+      <div class="channel-row" id="popularRow"></div>
+    </section>
+  </main>
+
+  <main id="browsePage" class="page">
+    <div class="browse-head"><div><span class="eyebrow" id="browseEyebrow">THE CHANNEL GUIDE</span><h1 id="browseTitle">Live TV</h1><p id="browseSub">Channels from around the world.</p></div>
+      <div class="browse-controls"><input id="channelSearch" type="search" placeholder="Search channels" aria-label="Search channels"><select id="countryFilter" aria-label="Filter by country"><option value="">All countries</option></select><select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select></div>
+    </div>
+    <div class="filter-chips" id="filterChips"></div>
+    <div id="channelGrid" class="channel-grid"></div>
+    <div id="emptyState" class="empty-state" hidden>No channels found. Try a different search.</div>
+    <div id="loadMoreWrap" class="load-more-wrap"><button id="loadMore" class="secondary-btn">Load more channels</button></div>
+  </main>
+
+  <main id="favoritesPage" class="page">
+    <div class="browse-head"><div><span class="eyebrow">YOUR SAVED CHANNELS</span><h1>My List</h1><p>The channels you want to come back to.</p></div></div>
+    <div id="favoritesGrid" class="channel-grid"></div><div id="favoritesEmpty" class="empty-state">Your list is empty. Save a channel with the star button.</div>
+  </main>
+</div>
+
+<div id="player" class="player hidden">
+  <video id="video" playsinline></video>
+  <div id="playerShade" class="player-shade">
+    <div class="player-top"><button id="playerBack" class="round-btn" aria-label="Back">Back</button><div><div class="eyebrow">NOW PLAYING</div><h2 id="playerTitle">Channel</h2><span id="playerMeta"></span></div></div>
+    <div class="player-bottom"><div class="player-status"><span class="live-dot"></span> LIVE</div><div class="player-controls"><button id="playPause" class="round-btn" aria-label="Pause or play">Pause</button><button id="playerFav" class="round-btn" aria-label="Add to My List">☆ Save</button><button id="nextChannel" class="round-btn" aria-label="Next channel">Next</button><button id="playerFullscreen" class="round-btn fullscreen-btn" aria-label="Enter fullscreen">Fullscreen</button></div><div id="playerMessage">Press Back to return to X-Stream</div></div>
+  </div>
+</div>
+
+<div id="searchOverlay" class="overlay hidden"><div class="overlay-card"><button class="close-btn" data-close="searchOverlay">Close</button><span class="eyebrow">FIND A CHANNEL</span><h2>Search X-Stream</h2><input id="globalSearch" type="search" placeholder="Channel, country or category"><div id="searchResults" class="search-results"></div></div></div>
+<div id="settingsOverlay" class="overlay hidden"><div class="overlay-card settings-card"><button class="close-btn" data-close="settingsOverlay">Close</button><span class="eyebrow">X-Stream</span><h2>Settings</h2><div class="setting-row"><div><b>Channel source</b><small>Public channel directory from iptv-org</small></div><span class="setting-value">Connected source</span></div><div class="setting-row"><div><b>Refresh channel list</b><small>Get the latest available channel list</small></div><button id="refreshBtn" class="secondary-btn">Refresh</button></div><div class="setting-row"><div><b>Christmas atmosphere</b><small>Seasonal colours and subtle snowfall. Turns off automatically after January 7, 2027.</small></div><label class="switch"><input id="seasonalToggle" type="checkbox" checked><span class="switch-track"></span><span class="switch-label">On</span></label></div><div class="setting-row"><div><b>Background music</b><small>Temporarily unavailable. No music will play.</small></div><span class="setting-value">Off</span></div><div class="setting-row"><div><b>About X-Stream</b><small>Version 2.0 · Made for television</small></div></div><p class="fine-print">X-Stream is a channel directory and player. Streams are supplied by their respective broadcasters. Availability and playback vary by channel and region. Only watch content you are authorized to access.</p></div></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
