@@ -1,0 +1,40 @@
+name: Package LIFE 2.1 Christmas Edition
+
+on:
+  push:
+    branches:
+      - life-2.1-christmas-edition
+    paths:
+      - 'LIFE-1.1.2-source (2)/LIFE-IPTV/**'
+      - '.github/workflows/package-life.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out LIFE source
+        uses: actions/checkout@v4
+      - name: Create WGT archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          SOURCE="LIFE-1.1.2-source (2)/LIFE-IPTV"
+          test -f "$SOURCE/config.xml"
+          test -f "$SOURCE/index.html"
+          test -f "$SOURCE/app.js"
+          mkdir -p dist
+          cd "$SOURCE"
+          zip -r "$GITHUB_WORKSPACE/dist/LIFE-2.1-Christmas-UNSIGNED.wgt" . -x '*/.DS_Store'
+          cd "$GITHUB_WORKSPACE"
+          unzip -l dist/LIFE-2.1-Christmas-UNSIGNED.wgt
+      - name: Upload WGT package
+        uses: actions/upload-artifact@v4
+        with:
+          name: LIFE-2.1-Christmas-UNSIGNED
+          path: dist/LIFE-2.1-Christmas-UNSIGNED.wgt
+          if-no-files-found: error
+          retention-days: 14
