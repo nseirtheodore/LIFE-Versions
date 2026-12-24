@@ -1,10 +1,10 @@
-name: Package LIFE 2.1 Christmas Edition
+name: Package X-Stream 2.2 Christmas Edition
 # Rebuild after final Christmas audio fix.
 
 on:
   push:
     branches:
-      - life-2.1-christmas-edition
+      - x-stream-christmas-edition
     paths:
       - 'LIFE-1.1.2-source (2)/LIFE-IPTV/**'
       - '.github/workflows/package-life.yml'
@@ -17,7 +17,7 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out LIFE source
+      - name: Check out X-Stream source
         uses: actions/checkout@v4
       - name: Create WGT archive
         shell: bash
@@ -29,13 +29,13 @@ jobs:
           test -f "$SOURCE/app.js"
           mkdir -p dist
           cd "$SOURCE"
-          zip -r "$GITHUB_WORKSPACE/dist/LIFE-2.1-Christmas-UNSIGNED.wgt" . -x '*/.DS_Store'
+          zip -r "$GITHUB_WORKSPACE/dist/X-Stream-2.2-Christmas-UNSIGNED.wgt" . -x '*/.DS_Store'
           cd "$GITHUB_WORKSPACE"
-          unzip -l dist/LIFE-2.1-Christmas-UNSIGNED.wgt
+          unzip -l dist/X-Stream-2.2-Christmas-UNSIGNED.wgt
       - name: Upload WGT package
         uses: actions/upload-artifact@v4
         with:
-          name: LIFE-2.1-Christmas-UNSIGNED
-          path: dist/LIFE-2.1-Christmas-UNSIGNED.wgt
+          name: X-Stream-2.2-Christmas-UNSIGNED
+          path: dist/X-Stream-2.2-Christmas-UNSIGNED.wgt
           if-no-files-found: error
           retention-days: 14
