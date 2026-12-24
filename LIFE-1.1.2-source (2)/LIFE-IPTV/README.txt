@@ -1,5 +1,5 @@
 LIFE — Samsung Tizen TV application
-Version 2.0.0
+Version 2.1.0 — Christmas Edition
 
 LIFE 2.0 REDESIGN
 - New cinematic, television-first home screen with a live sports/stadium feature banner.
@@ -30,3 +30,13 @@ BUILDING
 
 NOTES
 The home feature image is hosted by Unsplash. Channel logos and streams are supplied by their respective sources. Internet access is required.
+
+
+LIFE 2.1 — CHRISTMAS EDITION
+- Seasonal Christmas home treatment with a snowy winter landscape, warm lights and restrained frosted-glass styling.
+- Optional snowfall, winter wallpapers, gentle festive page transitions and a seasonal loading treatment.
+- Optional Christmas ambient audio and music controls; audio remains off until manually enabled.
+- Christmas screensaver after two minutes of inactivity.
+- Seasonal presentation automatically ends on January 7, 2027.
+- Existing channel guide, IPTV-org source, playback, favourites, recent channels, search and remote navigation are retained.
+- No Christmas countdown.
