@@ -16,7 +16,7 @@
       <button class="nav-item active" data-page="home">Home</button>
       <button class="nav-item" data-page="live">Live TV</button>
       <button class="nav-item" data-page="sports">Sports</button>
-      <button class="nav-item" data-page="movies">Movies</button>
+      
       <button class="nav-item" data-page="news">News</button>
       <button class="nav-item" data-page="music">Music</button>
       <button class="nav-item" data-page="favorites">My List</button>
@@ -28,21 +28,25 @@
     <section class="hero" id="hero">
       <div class="hero-photo" aria-hidden="true"></div>
       <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> LIVE TV FROM AROUND THE WORLD</div>
-        <h1>Something<br>good is on.</h1>
-        <p>Find a channel, settle in, and enjoy the show.</p>
+        <div class="eyebrow"><span class="live-dot"></span> YOUR WORLD. LIVE.</div>
+        <h1>Entertainment<br>starts here.</h1>
+        <p>Discover live channels from around the world, all in one place.</p>
         <div class="hero-actions"><button id="heroBrowse" class="primary-btn">Browse live TV</button><button id="heroContinue" class="secondary-btn">Continue watching</button></div>
       </div>
       <div class="hero-caption"><span>LIVE TV</span><span id="channelCount">Loading channels…</span></div>
     </section>
 
     <section class="content-section">
-      <div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Recently watched</h2></div></div>
+      <div class="section-heading"><div><span class="eyebrow">CONTINUE WHERE YOU LEFT OFF</span><h2>Continue watching</h2></div></div>
       <div class="channel-row" id="recentRow"></div>
     </section>
     <section class="content-section">
       <div class="section-heading"><div><span class="eyebrow">FIND YOUR KIND OF TV</span><h2>Browse categories</h2></div></div>
       <div class="category-grid" id="categoryGrid"></div>
+    </section>
+    <section class="content-section">
+      <div class="section-heading"><div><span class="eyebrow">HAND-PICKED FROM THE CHANNEL GUIDE</span><h2>Recommended live channels</h2></div></div>
+      <div class="channel-row" id="recommendedRow"></div>
     </section>
     <section class="content-section">
       <div class="section-heading"><div><span class="eyebrow">TAKE A LOOK AROUND</span><h2>Browse by country</h2></div><button class="text-btn" data-page="live">All countries</button></div>
@@ -79,7 +83,7 @@
 </div>
 
 <div id="searchOverlay" class="overlay hidden"><div class="overlay-card"><button class="close-btn" data-close="searchOverlay">Close</button><span class="eyebrow">FIND A CHANNEL</span><h2>Search LIFE</h2><input id="globalSearch" type="search" placeholder="Channel, country or category"><div id="searchResults" class="search-results"></div></div></div>
-<div id="settingsOverlay" class="overlay hidden"><div class="overlay-card settings-card"><button class="close-btn" data-close="settingsOverlay">Close</button><span class="eyebrow">LIFE</span><h2>Settings</h2><div class="setting-row"><div><b>Channel source</b><small>Public channel directory from iptv-org</small></div><span class="setting-value">Connected source</span></div><div class="setting-row"><div><b>Refresh channel list</b><small>Get the latest available channel list</small></div><button id="refreshBtn" class="secondary-btn">Refresh</button></div><div class="setting-row"><div><b>About LIFE</b><small>Version 1.1.2 · Made for television</small></div></div><p class="fine-print">LIFE is a channel directory and player. Streams are supplied by their respective broadcasters. Availability and playback vary by channel and region. Only watch content you are authorized to access.</p></div></div>
+<div id="settingsOverlay" class="overlay hidden"><div class="overlay-card settings-card"><button class="close-btn" data-close="settingsOverlay">Close</button><span class="eyebrow">LIFE</span><h2>Settings</h2><div class="setting-row"><div><b>Channel source</b><small>Public channel directory from iptv-org</small></div><span class="setting-value">Connected source</span></div><div class="setting-row"><div><b>Refresh channel list</b><small>Get the latest available channel list</small></div><button id="refreshBtn" class="secondary-btn">Refresh</button></div><div class="setting-row"><div><b>About LIFE</b><small>Version 2.0 · Made for television</small></div></div><p class="fine-print">LIFE is a channel directory and player. Streams are supplied by their respective broadcasters. Availability and playback vary by channel and region. Only watch content you are authorized to access.</p></div></div>
 <div id="toast" class="toast" role="status"></div>
 <script src="app.js"></script>
 </body>
