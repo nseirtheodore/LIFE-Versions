@@ -277,3 +277,6 @@ button:focus,input:focus,select:focus,[tabindex="0"]:focus{outline:3px solid #71
   .player-shade{padding:16px}.player-bottom{padding:12px;border-radius:14px}
 }
 @media(prefers-reduced-motion:reduce){button,input,select,.channel-card,.category-tile{transition:none!important}}
+
+/* LIFE 2.1 Christmas hero: snow over the stadium pitch */
+body.life-christmas .hero-photo{background-image:linear-gradient(90deg,rgba(4,15,9,.88),rgba(4,15,9,.08)),linear-gradient(0deg,rgba(255,255,255,.13),transparent 38%),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2200&q=85');}
