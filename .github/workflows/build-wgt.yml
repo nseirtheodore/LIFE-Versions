@@ -5,6 +5,11 @@ on:
       - x-stream-redesign
     paths:
       - '.github/workflows/build-wgt.yml'
+      - 'app.js'
+      - 'index.html'
+      - 'styles.css'
+      - 'config.xml'
+      - 'icon.png'
   workflow_dispatch:
 permissions:
   contents: read
