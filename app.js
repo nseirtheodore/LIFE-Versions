@@ -1,6 +1,11 @@
 (() => {
 'use strict';
-const PLAYLIST_URL='https://iptv-org.github.io/iptv/index.m3u';
+const PLAYLISTS={
+  iptvOrg:{label:'IPTV-org',url:'https://iptv-org.github.io/iptv/index.m3u',description:'Community-maintained worldwide channel directory.'},
+  freeTv:{label:'Free-TV',url:'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8',description:'Free-to-watch channels listed by the Free-TV project.'}
+};
+let activeSource=localStorage.getItem('xstream-source')||'iptvOrg';
+if(!PLAYLISTS[activeSource])activeSource='iptvOrg';
 const $=id=>document.getElementById(id);
 let channels=[],filtered=[],visible=0,current=null,activePage='home',searchTimer=null,playerHideTimer=null,playRequest=0;
 function readStoredArray(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[];}catch(_){return[];}}
@@ -49,12 +54,39 @@ function updateFullscreenButton(){const button=$('playerFullscreen');if(!button)
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
 function showSearch(){ $('searchOverlay').classList.remove('hidden');$('globalSearch').value='';$('searchResults').innerHTML='';setTimeout(()=>$('globalSearch').focus(),100);}
 function searchGlobal(q){const results=q?channels.filter(c=>(c.name+' '+countryName(c)+' '+c.group).toLowerCase().includes(q.toLowerCase())).slice(0,12):[];$('searchResults').innerHTML=results.map(c=>`<button class="search-result" data-key="${encodeURIComponent(c.key)}"><b>${safe(c.name)}</b><small>${safe(countryName(c))} · ${safe(categoryOf(c))}</small></button>`).join('')|| (q?'<div class="empty-state">No matching channels.</div>':'');}
-async function loadChannels(){toast('Loading the worldwide channel library…');$('channelCount').textContent='CONNECTING TO CHANNEL LIBRARY';try{const response=await fetch(PLAYLIST_URL,{cache:'no-store'});if(!response.ok)throw new Error('Playlist request failed: '+response.status);const text=await response.text();channels=parseM3U(text);if(!channels.length)throw new Error('No channels were found in the playlist.');fillFilters();renderHome();if(activePage==='live'||['sports','movies','news','music'].includes(activePage))applyFilters();toast(`X-Stream is ready · ${channels.length.toLocaleString()} channels`);}catch(e){console.error(e);$('channelCount').textContent='CHANNEL LIST COULD NOT LOAD';$('channelGrid').innerHTML='';$('emptyState').hidden=false;$('emptyState').textContent='Could not load the public channel index. Check your TV internet connection and choose Settings → Refresh.';toast('Could not load channels. Check your connection.');}}
+async function loadChannels(){
+  const source=PLAYLISTS[activeSource]||PLAYLISTS.iptvOrg;
+  const selector=$('sourceSelect');
+  if(selector)selector.value=activeSource;
+  const sourceLabel=$('sourceDescription');
+  if(sourceLabel)sourceLabel.textContent=source.description;
+  toast('Loading '+source.label+' channel library…');
+  $('channelCount').textContent='CONNECTING TO '+source.label.toUpperCase();
+  try{
+    const response=await fetch(source.url,{cache:'no-store'});
+    if(!response.ok)throw new Error('Playlist request failed: '+response.status);
+    const text=await response.text();
+    const loaded=parseM3U(text);
+    if(!loaded.length)throw new Error('No channels were found in the '+source.label+' playlist.');
+    channels=loaded;
+    fillFilters();
+    renderHome();
+    if(activePage==='live'||['sports','movies','news','music'].includes(activePage))applyFilters();
+    toast(source.label+' ready · '+channels.length.toLocaleString()+' channels');
+  }catch(e){
+    console.error(e);
+    $('channelCount').textContent='CHANNEL LIST COULD NOT LOAD';
+    $('channelGrid').innerHTML='';
+    $('emptyState').hidden=false;
+    $('emptyState').textContent='Could not load '+source.label+'. Check your TV internet connection and choose Settings → Refresh.';
+    toast('Could not load '+source.label+'. Check your connection.');
+  }
+}
 function initClock(){const tick=()=>{$('clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});};tick();setInterval(tick,30000);}
 // Delegated interactions work with TV remotes and pointer devices.
 document.addEventListener('click',e=>{const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();toggleFavorite(decodeURIComponent(fav.dataset.fav));return;}const ch=e.target.closest('[data-key]');if(ch){const c=channels.find(x=>x.key===decodeURIComponent(ch.dataset.key));if(c)play(c);return;}const page=e.target.closest('[data-page]');if(page){const p=page.dataset.page;if(p==='home'){activePage='home';$('browsePage').classList.remove('active');$('favoritesPage').classList.remove('active');$('homePage').classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page==='home'));}else if(p==='favorites')showFavorites();else openBrowse(p);return;}const cat=e.target.closest('[data-category]');if(cat){openBrowse('live',{category:cat.dataset.category});return;}const country=e.target.closest('[data-country]');if(country){openBrowse('live',{country:country.dataset.country});return;}const clear=e.target.closest('[data-clear]');if(clear){if($('countryFilter').value===clear.dataset.clear)$('countryFilter').value='';if($('categoryFilter').value===clear.dataset.clear)$('categoryFilter').value='';applyFilters();return;}const close=e.target.closest('[data-close]');if(close){$(close.dataset.close).classList.add('hidden');return;}});
 document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.page;if(p==='home'){document.querySelector('[data-page="home"]').click();}else if(p==='favorites')showFavorites();else openBrowse(p);}));
-$('heroBrowse').onclick=()=>openBrowse('live');$('heroContinue').onclick=()=>{const c=channels.find(x=>x.key===recents[0]);if(c)play(c);else toast('Watch a channel to start your history.');};$('searchOpen').onclick=showSearch;$('settingsOpen').onclick=()=>$('settingsOverlay').classList.remove('hidden');$('playerBack').onclick=closePlayer;$('playPause').onclick=()=>{const v=$('video');if(v.paused){v.play().then(()=>$('playerMessage').textContent='').catch(()=>$('playerMessage').textContent='Playback could not start.');$('playPause').textContent='Ⅱ Pause';}else{v.pause();$('playPause').textContent='▶ Play';}showPlayerControls();};$('playerFav').onclick=()=>{if(current){toggleFavorite(current.key);$('playerFav').textContent=favorites.has(current.key)?'★ Saved':'☆ Save';showPlayerControls();}};$('nextChannel').onclick=()=>{if(!current||!channels.length)return;const i=channels.findIndex(c=>c.key===current.key);play(channels[(i+1)%channels.length]);};$('playerFullscreen').onclick=toggleFullscreen;document.addEventListener('fullscreenchange',updateFullscreenButton);document.addEventListener('webkitfullscreenchange',updateFullscreenButton);$('refreshBtn').onclick=loadChannels;const seasonalToggle=$('seasonalToggle');if(seasonalToggle)seasonalToggle.addEventListener('change',e=>setSeasonal(e.target.checked));$('loadMore').onclick=appendMore;$('channelSearch').addEventListener('input',applyFilters);$('countryFilter').onchange=applyFilters;$('categoryFilter').onchange=applyFilters;$('globalSearch').addEventListener('input',e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>searchGlobal(e.target.value),120);});
+$('heroBrowse').onclick=()=>openBrowse('live');$('heroContinue').onclick=()=>{const c=channels.find(x=>x.key===recents[0]);if(c)play(c);else toast('Watch a channel to start your history.');};$('searchOpen').onclick=showSearch;$('settingsOpen').onclick=()=>$('settingsOverlay').classList.remove('hidden');$('playerBack').onclick=closePlayer;$('playPause').onclick=()=>{const v=$('video');if(v.paused){v.play().then(()=>$('playerMessage').textContent='').catch(()=>$('playerMessage').textContent='Playback could not start.');$('playPause').textContent='Ⅱ Pause';}else{v.pause();$('playPause').textContent='▶ Play';}showPlayerControls();};$('playerFav').onclick=()=>{if(current){toggleFavorite(current.key);$('playerFav').textContent=favorites.has(current.key)?'★ Saved':'☆ Save';showPlayerControls();}};$('nextChannel').onclick=()=>{if(!current||!channels.length)return;const i=channels.findIndex(c=>c.key===current.key);play(channels[(i+1)%channels.length]);};$('playerFullscreen').onclick=toggleFullscreen;document.addEventListener('fullscreenchange',updateFullscreenButton);document.addEventListener('webkitfullscreenchange',updateFullscreenButton);$('refreshBtn').onclick=loadChannels;const sourceSelect=$('sourceSelect');if(sourceSelect){sourceSelect.value=activeSource;sourceSelect.addEventListener('change',e=>{activeSource=PLAYLISTS[e.target.value]?e.target.value:'iptvOrg';try{localStorage.setItem('xstream-source',activeSource);}catch(_){}loadChannels();});}const seasonalToggle=$('seasonalToggle');if(seasonalToggle)seasonalToggle.addEventListener('change',e=>setSeasonal(e.target.checked));$('loadMore').onclick=appendMore;$('channelSearch').addEventListener('input',applyFilters);$('countryFilter').onchange=applyFilters;$('categoryFilter').onchange=applyFilters;$('globalSearch').addEventListener('input',e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>searchGlobal(e.target.value),120);});
 // Player overlays appear on entry and whenever the viewer interacts, then fade away after five seconds.
 $('player').addEventListener('pointermove',showPlayerControls);
 $('player').addEventListener('pointerdown',e=>{if(e.target===$('video'))showPlayerControls();});
